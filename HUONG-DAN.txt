@@ -1,0 +1,26 @@
+GIAO DIỆN DEMO - VẬT TƯ NÔNG NGHIỆP LONG HỒNG
+
+Mở index.html để xem, hoặc tải toàn bộ thư mục lên hosting.
+
+TRANG
+  index.html               Trang chủ
+  danh-muc.html            Danh mục sản phẩm  (?dm=phan-bon, ?nc=nhen, ?q=kali, ?sale=1)
+  chi-tiet-san-pham.html   Chi tiết sản phẩm  (?sp=ma-san-pham)
+  tin-tuc.html             Danh mục bài viết
+  chi-tiet-bai-viet.html   Chi tiết bài viết  (?bai=ma-bai)
+  gio-hang.html            Giỏ hàng
+  thanh-toan.html          Thanh toán và màn hình đặt hàng xong
+  gioi-thieu.html          Giới thiệu
+
+CHỈNH SỬA
+  Màu sắc     assets/css/style.css, phần :root ở đầu file
+  Dữ liệu     assets/js/data.js (sản phẩm, giá, bài viết)
+  Trang chủ, đầu trang, chân trang: sửa trực tiếp trong file .html
+
+LƯU Ý
+  Ảnh sản phẩm và bài viết đang lấy trực tiếp từ vattunongnghieplonghong.com.
+  Khi chạy chính thức, chép ảnh về web mới rồi đổi đường dẫn.
+  Các trang có thẻ noindex để Google không lập chỉ mục bản demo; xóa khi chạy thật.
+  Đơn hàng và đánh giá chỉ mô phỏng, không gửi đi đâu.
+
+THƯ VIỆN (kèm sẵn): Swiper, GLightbox, Bootstrap Icons, phông Bitter và Be Vietnam Pro.
