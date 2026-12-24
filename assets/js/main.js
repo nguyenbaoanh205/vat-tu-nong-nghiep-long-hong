@@ -69,7 +69,7 @@
     $('#finder-title').textContent = b.textContent.trim(); $('#finder-n').textContent = r.length + ' sản phẩm';
     $('#finder-all').href = 'danh-muc.html?nc=' + id;
     fl.innerHTML = r.slice(0, 4).map(p => `<li><a href="${link(p)}">${thumb(p.img, p.name)}<span><strong>${esc(p.name)}</strong><small>${esc(p.desc || p.note)}</small></span><b>${vnd(p.price)}</b></a></li>`).join('');
-    if (innerWidth < 861) $('.finder').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (innerWidth < 992) $('.finder').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   if (window.Swiper) {
     const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -88,6 +88,8 @@
   const lg = $('#list');
   if (lg) {
     const st = { dm: params.get('dm') || '', nc: params.get('nc') || '', q: params.get('q') || '', gia: '', sale: params.has('sale'), ship: false, sort: 'moi', page: 1 }, PER = 12;
+    // Trang đầu, trang cuối và các trang kề; chỗ bỏ qua hiện dấu …
+    const pageNums = (c, n) => { const o = []; for (let i = 1; i <= n; i++) if (i === 1 || i === n || Math.abs(i - c) < 2) { if (o.length && i - o[o.length - 1] > 1) o.push(0); o.push(i); } return o; };
     const paint = scroll => {
       let r = st.q ? find(st.q, st.dm) : D.products.filter(p => !st.dm || p.cats.includes(st.dm));
       if (st.nc) r = r.filter(p => p.needs.includes(st.nc));
@@ -101,7 +103,7 @@
       $('#cnt').textContent = r.length ? `Hiển thị ${from + 1}–${Math.min(from + PER, r.length)} trong ${r.length} sản phẩm` : '';
       lg.hidden = !r.length; $('#none').hidden = !!r.length;
       lg.innerHTML = r.slice(from, from + PER).map(card).join('');
-      $('#pager').innerHTML = pages < 2 ? '' : Array.from({ length: pages }, (_, i) => `<button ${i + 1 === st.page ? 'aria-current="page"' : ''} data-p="${i + 1}" aria-label="Trang ${i + 1}">${i + 1}</button>`).join('');
+      $('#pager').innerHTML = pages < 2 ? '' : pageNums(st.page, pages).map(i => i ? `<button ${i === st.page ? 'aria-current="page"' : ''} data-p="${i}" aria-label="Trang ${i}">${i}</button>` : '<span>…</span>').join('');
       $$('[data-dm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dm === st.dm)); $$('[data-nc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nc === st.nc));
       if (scroll) $('.page').scrollIntoView();
     };
